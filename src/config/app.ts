@@ -1,5 +1,6 @@
 import express, {Request, Response} from "express";
 const cors = require("cors");
+const productController = require("../module/product/createProduct/createProduct.controller")
 
 export function buildApp() {
     const app = express();
@@ -9,6 +10,8 @@ export function buildApp() {
     app.get('/api/health', (req: Request, res: Response)=> {
         res.send('OK');
     });
+
+    app.use("/api/product", productController);
 
     return app;
 }
