@@ -15,7 +15,7 @@ router.patch('/product', async (req: Request, res: Response) => {
 
     try {
         const updatedProduct = await updateProductUseCase.execute({ idProduct, title, description, price });
-        return res.status(200).json({ message: "Successful"});
+        return res.status(201);
     } catch (error: any) {
         return res.status(400).json({ message: error.message });
     }
